@@ -3,29 +3,69 @@ using UnityEngine;
 
 public class Enemy : MonoBehaviour
 {
-    public float maxHealth = 100f;
-    public float speed = 1.5f;
+    [SerializeField] private float maxHealth = 100f;
+    [SerializeField] private float speed = 1.5f;
 
     private float currentHealth;
+
+    private Path path;
+    private int waypointIndex = 0;
+
+    private HealthBar healthBar;
+
+    private void Awake()
+    {
+        healthBar = GetComponentInChildren<HealthBar>();
+    }
 
     private void Start()
     {
         currentHealth = maxHealth;
+        path = FindFirstObjectByType<Path>();
+
+        if (healthBar != null)
+            healthBar.UpdateHealth(currentHealth, maxHealth);
     }
 
     private void Update()
     {
-        transform.Translate(Vector2.right * speed * Time.deltaTime);
+        if (path == null || path.waypoints == null || path.waypoints.Length == 0)
+            return;
 
-        if (transform.position.x > 9f)
+        Transform target = path.waypoints[waypointIndex];
+
+        Vector2 direction = (target.position - transform.position).normalized;
+
+        if (direction != Vector2.zero)
         {
-            Destroy(gameObject);
+            float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+
+            transform.rotation = Quaternion.Euler(0, 0, angle);
+        }
+
+        transform.position = Vector2.MoveTowards(
+            transform.position,
+            target.position,
+            speed * Time.deltaTime
+        );
+
+        if (Vector2.Distance(transform.position, target.position) < 0.05f)
+        {
+            waypointIndex++;
+
+            if (waypointIndex >= path.waypoints.Length)
+            {
+                Destroy(gameObject);
+            }
         }
     }
 
     public void TakeDamage(float damage)
     {
         currentHealth -= damage;
+
+        if (healthBar != null)
+            healthBar.UpdateHealth(currentHealth, maxHealth);
 
         Debug.Log("Przeciwnik otrzymał " + damage +
                   " obrażeń. HP: " + currentHealth);
