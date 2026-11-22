@@ -68,7 +68,7 @@ public class Tower : MonoBehaviour
         projectileScript.Initialize(target, damage);
     }
 
-    private void OnDrawGizmosSelected()
+    private void OnDrawGizmos()
     {
         Gizmos.color = Color.yellow;
         Gizmos.DrawWireSphere(transform.position, range);
