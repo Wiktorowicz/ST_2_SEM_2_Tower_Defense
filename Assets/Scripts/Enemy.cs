@@ -5,13 +5,13 @@ public class Enemy : MonoBehaviour
 {
     [SerializeField] private float maxHealth = 100f;
     [SerializeField] private float speed = 1.5f;
+    [SerializeField] private int moneyReward = 10;
 
     private float currentHealth;
-
     private Path path;
     private int waypointIndex = 0;
-
     private HealthBar healthBar;
+    private bool isDead;
 
     private void Awake()
     {
@@ -54,31 +54,38 @@ public class Enemy : MonoBehaviour
             waypointIndex++;
 
             if (waypointIndex >= path.waypoints.Length)
-            {
                 Destroy(gameObject);
-            }
         }
     }
 
     public void TakeDamage(float damage)
     {
+        if (isDead)
+            return;
+
         currentHealth -= damage;
 
         if (healthBar != null)
             healthBar.UpdateHealth(currentHealth, maxHealth);
 
-        Debug.Log("Przeciwnik otrzymał " + damage +
-                  " obrażeń. HP: " + currentHealth);
+        Debug.Log("Przeciwnik otrzymał " + damage + " obrażeń. HP: " + currentHealth);
 
         if (currentHealth <= 0)
-        {
             Die();
-        }
     }
 
     private void Die()
     {
+        if (isDead)
+            return;
+
+        isDead = true;
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.AddMoney(moneyReward);
+
         Debug.Log("Przeciwnik zginął!");
+
         Destroy(gameObject);
     }
 }
