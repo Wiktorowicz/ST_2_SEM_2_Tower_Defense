@@ -1,4 +1,4 @@
-
+﻿
 using System;
 using UnityEngine;
 
@@ -22,7 +22,6 @@ public class GameManager : MonoBehaviour
         }
 
         Instance = this;
-
         currentMoney = startingMoney;
     }
 
@@ -32,10 +31,27 @@ public class GameManager : MonoBehaviour
             return;
 
         currentMoney += amount;
+        NotifyMoneyChanged();
 
+        Debug.Log("Dodano " + amount + " pieniędzy. Aktualne saldo: " + currentMoney);
+    }
+
+    public bool TrySpendMoney(int amount)
+    {
+        if (amount <= 0 || currentMoney < amount)
+            return false;
+
+        currentMoney -= amount;
+        NotifyMoneyChanged();
+
+        Debug.Log("Wydano " + amount + ". Aktualne saldo: " + currentMoney);
+
+        return true;
+    }
+
+    private void NotifyMoneyChanged()
+    {
         MoneyChanged?.Invoke(this, new MoneyChangedEventArgs(currentMoney));
-
-        Debug.Log("Dodano " + amount + " pieni�dzy. Aktualne saldo: " + currentMoney);
     }
 
     private void OnDestroy()

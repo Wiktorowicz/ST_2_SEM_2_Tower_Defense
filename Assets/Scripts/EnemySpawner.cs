@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class EnemySpawner : MonoBehaviour
 {
-    public GameObject enemyPrefab;
+    public GameObject[] enemyPrefabs;
     public float spawnInterval = 3f;
 
     private void Start()
@@ -17,8 +17,13 @@ public class EnemySpawner : MonoBehaviour
 
     private void SpawnEnemy()
     {
+        if (enemyPrefabs == null || enemyPrefabs.Length == 0)
+            return;
+
+        int randomIndex = Random.Range(0, enemyPrefabs.Length);
+
         Instantiate(
-            enemyPrefab,
+            enemyPrefabs[randomIndex],
             transform.position,
             Quaternion.identity
         );

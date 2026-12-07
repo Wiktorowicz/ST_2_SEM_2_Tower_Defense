@@ -9,6 +9,7 @@ public class BuildSpot : MonoBehaviour
     public bool IsOccupied { get; private set; }
 
     private Color originalColor;
+    private Tower placedTower;
 
     private void Awake()
     {
@@ -48,21 +49,55 @@ public class BuildSpot : MonoBehaviour
             return false;
         }
 
-        GameObject tower = Instantiate(
+        Tower prefabTower = towerPrefab.GetComponent<Tower>();
+
+        if (prefabTower == null)
+        {
+            Debug.LogError("Prefab nie posiada komponentu Tower!");
+            return false;
+        }
+
+        if (GameManager.Instance == null)
+        {
+            Debug.LogError("Nie znaleziono GameManagera!");
+            return false;
+        }
+
+        if (!GameManager.Instance.TrySpendMoney(prefabTower.PurchaseCost))
+        {
+            Debug.Log("Za mało pieniędzy na zakup wieży!");
+            return false;
+        }
+
+        GameObject towerObject = Instantiate(
             towerPrefab,
             transform.position,
             towerPrefab.transform.rotation
         );
 
-        tower.name = towerPrefab.name;
+        towerObject.name = towerPrefab.name;
 
-        IsOccupied = true;
+        placedTower = towerObject.GetComponent<Tower>();
+        placedTower.SetBuildSpot(this);
 
-        if (spriteRenderer != null)
-            spriteRenderer.enabled = false;
+        SetOccupied(true);
 
-        Debug.Log("Postawiono wieżę: " + tower.name);
+        Debug.Log("Postawiono wieżę: " + towerObject.name);
 
         return true;
+    }
+
+    public void ClearTower(Tower tower)
+    {
+        if (placedTower != tower)
+            return;
+
+        placedTower = null;
+        SetOccupied(false);
+
+        if (spriteRenderer != null)
+            spriteRenderer.color = originalColor;
+
+        Debug.Log("Pole budowania ponownie dostępne.");
     }
 }

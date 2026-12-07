@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4949748800738572100}
   - component: {fileID: 6899922071318614564}
   - component: {fileID: 5367520839854299103}
+  - component: {fileID: -9005139245151528324}
   m_Layer: 0
   m_Name: Tower2
   m_TagString: Untagged
@@ -107,8 +108,65 @@ MonoBehaviour:
   range: 4
   damage: 50
   fireRate: 1
+  purchaseCost: 150
+  baseUpgradeCost: 75
+  upgradeCostMultiplier: 1.5
+  maxLevel: 4
+  sellRefundPercent: 0.5
+  damageMultiplier: 1.4
+  rangeIncrease: 0.5
+  fireRateMultiplier: 1.15
   projectilePrefab: {fileID: 8390385585178757342, guid: 2c51bb8aadd58b642aa3477a0ab88cfd, type: 3}
   projectileParent: {fileID: 0}
   enemyLayer:
     serializedVersion: 2
     m_Bits: 64
+  rangeColor: {r: 0.2, g: 0.8, b: 1, a: 0.45}
+  rangeLineWidth: 0.04
+  rangeSegments: 64
+--- !u!61 &-9005139245151528324
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 679117915555332524}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 1, y: 1}
+  m_EdgeRadius: 0
