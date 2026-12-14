@@ -404,6 +404,7 @@ MonoBehaviour:
   maxHealth: 300
   speed: 0.8
   moneyReward: 30
+  baseDamage: 3
 --- !u!61 &1829694436239315034
 BoxCollider2D:
   m_ObjectHideFlags: 0

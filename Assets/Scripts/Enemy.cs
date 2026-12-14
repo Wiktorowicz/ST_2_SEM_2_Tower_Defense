@@ -1,4 +1,5 @@
 ﻿
+using System;
 using UnityEngine;
 
 public class Enemy : MonoBehaviour
@@ -6,12 +7,15 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float maxHealth = 100f;
     [SerializeField] private float speed = 1.5f;
     [SerializeField] private int moneyReward = 10;
+    [SerializeField] private int baseDamage = 1;
 
     private float currentHealth;
     private Path path;
     private int waypointIndex = 0;
     private HealthBar healthBar;
     private bool isDead;
+
+    public event EventHandler EnemyRemoved;
 
     private void Awake()
     {
@@ -29,7 +33,7 @@ public class Enemy : MonoBehaviour
 
     private void Update()
     {
-        if (path == null || path.waypoints == null || path.waypoints.Length == 0)
+        if (isDead || path == null || path.waypoints == null || path.waypoints.Length == 0)
             return;
 
         Transform target = path.waypoints[waypointIndex];
@@ -39,7 +43,6 @@ public class Enemy : MonoBehaviour
         if (direction != Vector2.zero)
         {
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-
             transform.rotation = Quaternion.Euler(0, 0, angle);
         }
 
@@ -54,7 +57,7 @@ public class Enemy : MonoBehaviour
             waypointIndex++;
 
             if (waypointIndex >= path.waypoints.Length)
-                Destroy(gameObject);
+                ReachBase();
         }
     }
 
@@ -85,6 +88,25 @@ public class Enemy : MonoBehaviour
             GameManager.Instance.AddMoney(moneyReward);
 
         Debug.Log("Przeciwnik zginął!");
+
+        EnemyRemoved?.Invoke(this, EventArgs.Empty);
+
+        Destroy(gameObject);
+    }
+
+    private void ReachBase()
+    {
+        if (isDead)
+            return;
+
+        isDead = true;
+
+        if (GameManager.Instance != null)
+            GameManager.Instance.TakeBaseDamage(baseDamage);
+
+        Debug.Log("Przeciwnik dotarł do bazy!");
+
+        EnemyRemoved?.Invoke(this, EventArgs.Empty);
 
         Destroy(gameObject);
     }
